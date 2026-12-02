@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "version": 1796252461,
+  "minAppVersion": "1.0",
+  "files": [
+    {
+      "path": "rules/easylist.json",
+      "sha256": "46d9b083023398f8713b876bbd1242d51743b967345458a38fedc80d784f3b73"
+    },
+    {
+      "path": "rules/easyprivacy.json",
+      "sha256": "7e5f3c232e168c1cdb7a9025a72f5fdd25ad42f726409c7d27f85f5deab598c9"
+    },
+    {
+      "path": "rules/youtube-ads.json",
+      "sha256": "386dc7a952165cc87e75032e47cb518613f1af585600945e93943e6ce694f736"
+    },
+    {
+      "path": "scripts/comment-translate.js",
+      "sha256": "e8d729b0fbe21a35bf71bda72dafae211397dfc8396a35c9f4c200aa027101cf"
+    },
+    {
+      "path": "scripts/dislikes.js",
+      "sha256": "54a80576fe9998da35e507dcf5f54ff603ebd72731f5d8cb9c7ff80badf54e40"
+    },
+    {
+      "path": "scripts/ejs-core.js",
+      "sha256": "18da6ce0758b416e7ae645084f4f8801f9f9d59d6c477c05eaa0ff94ebd8cc00"
+    },
+    {
+      "path": "scripts/ejs-lib.js",
+      "sha256": "c55987fe697e5b9ee18830163f7af85327e9bb5c3e674b969d38c8d205eaa577"
+    },
+    {
+      "path": "scripts/instagram.js",
+      "sha256": "d38f9cfc91dc662138e923d4a8ba88226041790afc0979516bf9c9c8cccce298"
+    },
+    {
+      "path": "scripts/item-menus.js",
+      "sha256": "58bbe59aa6ade7cb82d62e4a620d65db8882b5d792ad95bd1bc97849fa53e9fd"
+    },
+    {
+      "path": "scripts/keep-visible.js",
+      "sha256": "f9a0a82bbc9fd3a51744b2183f4313305abe40de8912f8e8cc0d4170b810dd0c"
+    },
+    {
+      "path": "scripts/media-bridge.js",
+      "sha256": "8c8b88a531e135c40cc547ab84102339ede4eed2da561d081c758e1ec7df6360"
+    },
+    {
+      "path": "scripts/native-feel.js",
+      "sha256": "d05bb1ec3f79a37c8564bfbf4946266fca83920a2155b309265e0c9ee99e7825"
+    },
+    {
+      "path": "scripts/open-app-nags.js",
+      "sha256": "f6aec789d8bc65dffa522589dacb917c16a92cf3cdc7373155e9f459840e1177"
+    },
+    {
+      "path": "scripts/player-controls.js",
+      "sha256": "2266760e26118e8809e099137134e8285aa1421cda220494b6ba413d9324c4ad"
+    },
+    {
+      "path": "scripts/shorts-embed.js",
+      "sha256": "ca48c4a7cd19cbbe4beddb773b127d2e2ec9b79abda108f1cf968696663b89c2"
+    },
+    {
+      "path": "scripts/sponsorblock.js",
+      "sha256": "d085a36873d9967ebda838acd9e6cfbf3ea7cf245fcf6521204095afff2fd9db"
+    },
+    {
+      "path": "scripts/twitch-ads.js",
+      "sha256": "1d5694ac21272975109f5ef0d27a26955adc99f1610d308def3335a059311c32"
+    },
+    {
+      "path": "scripts/youtube-ads.js",
+      "sha256": "c388b8532a54157d8e5ca170b899bcb7f1d345fa2fd85e2359b305dbfed5f8cf"
+    },
+    {
+      "path": "scripts/youtube-links.js",
+      "sha256": "889c01634d999fe8ff320a7a73e955b3a7fef6411dbd3c62af5ad10f4cbac170"
+    },
+    {
+      "path": "scripts/youtube-music-browse.js",
+      "sha256": "21fff3edc9c17615ec82510e16e50e27fa1bb0b3f78133fc3131e57cc9ab63e1"
+    },
+    {
+      "path": "scripts/youtube-music-native.js",
+      "sha256": "2a2708dbe2cd4bcc51d6e9f2cd360de7047114eb79a8287c23b41df0e54b83b6"
+    },
+    {
+      "path": "scripts/youtube-music.js",
+      "sha256": "d769a35829f2cf3a27ff75a8e6d5d621fcbe431ef9eb85e6c8aee29ca4b7b5d8"
+    },
+    {
+      "path": "scripts/youtube-native-video.js",
+      "sha256": "7cabb9f91ecca8ba0c6cba74a5376b4d3f25acb713623b549e485e533d49898f"
+    },
+    {
+      "path": "scripts/youtube-playback.js",
+      "sha256": "85557b2366ef14792fb8b176b6de9b1e296b2b4d6fd7bc0768ac9f4d43899733"
+    },
+    {
+      "path": "scripts/youtube-player.js",
+      "sha256": "50a4c94d1d372ed01f271c872876a2cd5b3845aa92054589a49abf3f7c2ef88a"
+    },
+    {
+      "path": "scripts/youtube-speed-hold.js",
+      "sha256": "d1284dcc92895255a961e0778c88b5107ee04ba85f7522a6c8c79e9c6baf0f05"
+    },
+    {
+      "path": "sites.json",
+      "sha256": "e30978e5bbcba37532464f0d74f79c01354d135c1428865eba71415c47a4368e"
+    },
+    {
+      "path": "styles/base.css",
+      "sha256": "013651e47b05b95abbb233c0a2b54166f86483cd8d1dc477515d258fc1f931fc"
+    },
+    {
+      "path": "styles/generic-nags.css",
+      "sha256": "29f70413206d91751c664c1ab9d4730f2ea176a93d6094a9e47b29b9289d7d67"
+    },
+    {
+      "path": "styles/instagram.css",
+      "sha256": "f047f8759c65bd48108d60797c5b1b459c265e698b83101de20fe11afa9bd44f"
+    },
+    {
+      "path": "styles/item-menus.css",
+      "sha256": "2a092a1e9138c159ef05ef5f2374ddf966d0e7919eff9e6b3fcf3f7b9bc1190c"
+    },
+    {
+      "path": "styles/reddit.css",
+      "sha256": "c41afc6842c2c979c797f1514e6b1a44cf4b0c180697b682a18ed2fc3aa77d11"
+    },
+    {
+      "path": "styles/shorts-embed.css",
+      "sha256": "953c84c3ec03582818fecfe81c506ff261113e98e04ed8cc5886a6a36864082d"
+    },
+    {
+      "path": "styles/twitch.css",
+      "sha256": "4cd024b714342aa360079db7b9cddc788e7c1302fb3b03a3b1c778d5c6cca7e9"
+    },
+    {
+      "path": "styles/x.css",
+      "sha256": "f68f3bac61de4fb835bd66e846d1f526d5899835b5bc8422b8e6d29d538342cd"
+    },
+    {
+      "path": "styles/youtube-music.css",
+      "sha256": "158528ff581139ef26bb902cf306bde2db1a4d49845a5a143729c6598d4bb157"
+    },
+    {
+      "path": "styles/youtube-player.css",
+      "sha256": "24745a7f14f6a911c80bc0da862f081d70d2c3dc4e44df4dabc35f801fdecc44"
+    },
+    {
+      "path": "styles/youtube.css",
+      "sha256": "cc8e16a117e7a2927e37ddb6a555e7cd18a7fb9a2ec5193c22df51efff06ecd9"
+    }
+  ]
+}
