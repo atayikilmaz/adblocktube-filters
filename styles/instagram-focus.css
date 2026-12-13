@@ -1,0 +1,45 @@
+/* Settings → Instagram's blocks (`InstagramFocus`): the app sets `abt-ig-no-feed`, `-no-stories`, `-no-search-posts`,
+   `-no-comments` and `-dms-only` on <html>; `instagram-focus.js` marks the page (`abt-ig-home`, `-search`, `-post`,
+   `-profile`, `-stopped`). Icons are matched by their drawing, which is the same in every language (their labels are
+   not). A browse style sheet, not an ad blocking one: it applies with Block Ads off too. */
+
+/* A page a block stopped: nothing of it shows while it goes Back. */
+html.abt-ig-stopped main,
+html.abt-ig-stopped [role="dialog"] { visibility: hidden !important; }
+
+/* Block Feed: Home's posts, and the list that loads more of them, out of the page; the stories row stays. */
+html.abt-ig-no-feed.abt-ig-home main div[style*="--x-maxWidth"]:has(article),
+html.abt-ig-no-feed.abt-ig-home main article { display: none !important; }
+
+/* Block Stories: the row on Home, story rings (a tap on a ring stops at the route), and profiles' Highlights. Only
+   the rings' drawings: other drawings on a page (a QR code) stay. */
+html.abt-ig-no-stories.abt-ig-home main div[style*="overflow-x"]:has([role="button"] canvas):not(article *),
+html.abt-ig-no-stories.abt-ig-home [data-abt-ig-stories],
+html.abt-ig-no-stories main div[role="menu"]:has(a[href*="/stories/highlights/"]),
+html.abt-ig-no-stories main [role="button"] > canvas { display: none !important; }
+html.abt-ig-no-stories main [role="button"]:has(> canvas) { pointer-events: none !important; }
+
+/* Block Comments: the comment button and its count, under posts and beside Reels, and "View all comments". */
+html.abt-ig-no-comments span:has(> [role="button"] path[d^="M20.656 17.008"]),
+html.abt-ig-no-comments span:has(> [role="button"] path[d^="M20.656 17.008"]) + span[role="button"],
+html.abt-ig-no-comments [role="button"]:has(path[d^="M20.656 17.008"]):not(:has([role="button"])),
+html.abt-ig-no-comments a[href$="/comments/"] { display: none !important; }
+
+/* Block Posts in Search: Instagram's own search box (filled in from the app's search field) lists people; its box is
+   the app's field's twin, so it goes. The grid of posts never shows (`instagram-focus.js` goes there instead). */
+html.abt-ig-no-search-posts.abt-ig-search.abt-ig-search-filled div:has(> div > div > div > label > input[type="search"]) {
+  display: none !important;
+}
+html.abt-ig-no-search-posts.abt-ig-search main a[href*="/p/"],
+html.abt-ig-no-search-posts.abt-ig-search main a[href*="/reel/"] { display: none !important; }
+
+/* Home gone (DMs Only, or Block Feed with Block Stories): links to it. With DMs Only, on a post opened from a chat,
+   the account's other posts under it, and the inbox's Back arrow, which goes Home (a chat's own Back arrow, to the
+   inbox, stays). */
+html.abt-ig-no-feed.abt-ig-no-stories a[href="/"],
+html.abt-ig-dms-only a[href="/"],
+html.abt-ig-dms-only.abt-ig-post main article ~ div,
+html.abt-ig-no-feed.abt-ig-no-stories.abt-ig-inbox [role="button"]:has(polyline[points^="9.276 4.726 2.001 12.004"]),
+html.abt-ig-dms-only.abt-ig-inbox [role="button"]:has(polyline[points^="9.276 4.726 2.001 12.004"]) {
+  display: none !important;
+}
