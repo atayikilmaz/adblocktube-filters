@@ -1,0 +1,3 @@
+/* Native feel for every site: no grey tap flashes, no double-tap zoom delay.
+   `-webkit-tap-highlight-color` inherits from `html`, avoiding a universal `*` match on every DOM node. */
+html { -webkit-tap-highlight-color: transparent !important; touch-action: manipulation; }

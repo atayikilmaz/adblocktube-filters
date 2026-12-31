@@ -1,0 +1,33 @@
+/* Instagram: the app's tab bar replaces the site's bottom bar (Home, Explore, Reels, Messages, Profile). */
+/* Signed in: the row of five links, and the fixed bar around it. */
+div[data-visualcompletion="ignore-dynamic"]:has(> div a[href="/direct/inbox/"]):has(> div a[href="/reels/"]),
+div[tabindex="-1"]:has(> div > div > div > div[data-visualcompletion="ignore-dynamic"] a[href="/direct/inbox/"]) {
+  display: none !important;
+}
+/* Signed out. */
+div._abpb,
+div:has(> div > div._abpb) { display: none !important; }
+
+/* Sponsored posts in the feed (each carries Instagram's ad redirect link, whatever the language of its "Ad" label)
+   and Reels hidden by Settings → Instagram → Hide Reels. Kept in flow as a 1 px invisible box rather than
+   `display: none`: Instagram's home feed is a virtualized list that measures `<article>` layout boxes and
+   IntersectionObserver to advance its window and load the next batch; `display: none` collapses the node out of
+   layout and stalls the feed in a blank screen after ~5–6 posts. `instagram.js` mutes and pauses any video inside. */
+article:has(a[href*="facebook.com/ads/"]),
+article:has(a[href*="/ads/ig_redirect"]),
+html.abt-no-reels article:has(a[href*="/reel/"]),
+html.abt-no-reels article:has(a[href^="/reels/"]) {
+  height: 1px !important;
+  min-height: 0 !important;
+  max-height: 1px !important;
+  flex-basis: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Reels fill the page down to the app's tab bar: Instagram sized them for its own bottom bar, hidden here. */
+html.abt-reels-page main div:has(> div[style*="position: absolute"] video) { height: 100% !important; }

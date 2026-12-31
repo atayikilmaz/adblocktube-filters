@@ -1,0 +1,18 @@
+/* Twitch (m.twitch.tv): the app's tab bar replaces the site's bottom bar (Home, Browse, Activity, Profile). */
+#root > div[class*="ScTransitionBase"]:has(a[href="/directory"]):has(a[href="/activity"]) { display: none !important; }
+/* "Open app" in the header. */
+a[href*="open_in_app"] { display: none !important; }
+/* Display / banner / overlay ads on mobile and desktop Twitch. */
+[data-a-target*="ad-banner"],
+[data-test-selector="ad-banner-default-text"],
+[data-a-target="stream-display-ad"],
+[data-test-selector="stream-display-ad"],
+.stream-display-ad,
+[data-a-target="video-ad-overlay"],
+[data-a-target="video-ad-label"],
+[data-a-target="video-ad-countdown"],
+[data-a-target="ad-countdown-text"],
+[data-a-target="ad-label"],
+[data-a-target="player-ad-notice"] { display: none !important; }
+/* A stream's ad break (twitch-ads.js marks it): the picture goes dark while muted or swapping to a clean stream. */
+html.abt-twitch-ad video { opacity: 0 !important; }

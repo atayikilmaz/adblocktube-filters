@@ -1,0 +1,503 @@
+/* YouTube (m.youtube.com): ads, app upsells, and YouTube's own header and bottom bar
+   (the native navigation bar and tab bar replace them). */
+ytm-mobile-topbar-renderer,
+ytm-pivot-bar-renderer,
+ad-slot-renderer,
+ytm-promoted-sparkles-web-renderer,
+ytm-promoted-video-renderer,
+ytm-companion-ad-renderer,
+ytm-companion-slot,
+ytm-paid-content-overlay-renderer,
+ytm-mealbar-promo-renderer,
+ytm-statement-banner-renderer,
+ytm-app-promo-renderer,
+.ytm-app-upsell,
+ytm-rich-item-renderer:has(ad-slot-renderer),
+ytm-item-section-renderer:has(ytm-promoted-sparkles-web-renderer),
+.video-ads,
+.ytp-ad-module { display: none !important; }
+ytm-app { padding-top: 0 !important; padding-bottom: 0 !important; }
+/* Keep YouTube's feed filter chip strip in normal document flow, edge-to-edge, without the
+   50–62 px placeholder margin YouTube reserves for its position:fixed header. */
+ytm-rich-grid-renderer > div:has(> .rich-grid-sticky-header) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.rich-grid-sticky-header,
+ytm-rich-grid-renderer.rich-grid-single-column .rich-grid-sticky-header {
+  margin-bottom: 0 !important;
+}
+ytm-feed-filter-chip-bar-renderer,
+ytm-feed-filter-chip-bar-renderer .chip-bar-contents,
+.chip-bar-contents {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: 0 !important;
+}
+ytm-feed-filter-chip-bar-renderer .chip-bar-placeholder,
+.chip-bar-placeholder {
+  display: none !important;
+}
+.sticky-player { top: 0 !important; }
+
+/* Long-press menus only where the app adds actions: on videos, while a video plays (Play Next / Add to Queue). */
+a, img { -webkit-touch-callout: none !important; -webkit-user-drag: none !important; }
+
+/* The loading skeleton's placeholder header is white until YouTube's dark theme applies: a white band under our bar. */
+header.ghost-header { display: none !important; }
+
+/* YouTube's "Tap to unmute" box: videos already play with sound (youtube-playback.js). */
+.ytp-unmute { display: none !important; }
+
+/* Hide Recommendations (setting): related videos under the player. The Home feed's tab is removed by the app. */
+html.abt-no-recs ytm-item-section-renderer[section-identifier="related-items"],
+html.abt-no-recs ytm-single-column-watch-next-results-renderer ytm-reel-shelf-renderer { display: none !important; }
+
+/* Block Shorts (setting): Shorts shelves, and Shorts among videos in feeds, search and channels. Plain CSS: the
+   filter list this came from (gijsdev's, MIT) is written for uBlock Origin, whose `:upward()` and `:matches-path()`
+   a WebKit content blocker can't run, so the setting hid next to nothing. History keeps its Shorts. */
+html.abt-no-shorts:not([data-abt-history]) ytm-reel-shelf-renderer,
+html.abt-no-shorts:not([data-abt-history]) ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html.abt-no-shorts:not([data-abt-history]) grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html.abt-no-shorts:not([data-abt-history]) ytm-item-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2):not(:has(ytm-video-with-context-renderer, ytm-compact-video-renderer, yt-lockup-view-model, ytm-video-card-renderer, ytm-compact-playlist-renderer, ytm-playlist-card-renderer, ytm-profile-page-header-renderer)),
+html.abt-no-shorts:not([data-abt-history]) ytm-video-with-context-renderer:has(ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"], a[href^="/shorts/"]),
+html.abt-no-shorts:not([data-abt-history]) ytm-compact-video-renderer:has(a[href^="/shorts/"]),
+html.abt-no-shorts:not([data-abt-history]) ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+html.abt-no-shorts:not([data-abt-history]) [data-abt-shorts],
+html.abt-no-shorts yt-tab-shape[tab-title="Shorts"],
+html.abt-no-shorts ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"]),
+html.abt-no-shorts ytm-pivot-bar-item-renderer:has(.pivot-shorts) { display: none !important; }
+
+/* Hide Community Posts (setting): channels' posts in Home, Subscriptions, search and a channel's Home tab, and the
+   shelves that hold only posts (youtube-playback.js marks those [data-abt-post]). A channel's Posts tab and a post
+   opened on its own keep them ([data-abt-posts-page]). */
+html.abt-no-posts:not([data-abt-posts-page]) ytm-backstage-post-thread-renderer,
+html.abt-no-posts:not([data-abt-posts-page]) ytm-backstage-post-renderer,
+html.abt-no-posts:not([data-abt-posts-page]) ytm-post-renderer,
+html.abt-no-posts:not([data-abt-posts-page]) ytm-shared-post-renderer,
+html.abt-no-posts:not([data-abt-posts-page]) yt-shared-post-renderer,
+html.abt-no-posts:not([data-abt-posts-page]) ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer),
+html.abt-no-posts:not([data-abt-posts-page]) ytm-rich-item-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer),
+html.abt-no-posts:not([data-abt-posts-page]) [data-abt-post] { display: none !important; }
+
+/* Hide Playables (setting): YouTube Playables game shelves and game cards in Home, Subscriptions and search.
+   The dedicated /playables page itself keeps them ([data-abt-playables-page]). */
+html.abt-no-playables:not([data-abt-playables-page]) mini-game-card-view-model,
+html.abt-no-playables:not([data-abt-playables-page]) ytm-mini-game-card-view-model,
+html.abt-no-playables:not([data-abt-playables-page]) ytm-game-card-renderer,
+html.abt-no-playables:not([data-abt-playables-page]) ytm-rich-section-renderer:has(mini-game-card-view-model, ytm-mini-game-card-view-model, ytm-game-card-renderer, a[href^="/playables"], a[href*="/playables?"]),
+html.abt-no-playables:not([data-abt-playables-page]) grid-shelf-view-model:has(mini-game-card-view-model, ytm-mini-game-card-view-model, ytm-game-card-renderer, a[href^="/playables"], a[href*="/playables?"]),
+html.abt-no-playables:not([data-abt-playables-page]) ytm-item-section-renderer:has(mini-game-card-view-model, ytm-mini-game-card-view-model, ytm-game-card-renderer, a[href^="/playables"], a[href*="/playables?"]):not(:has(ytm-video-with-context-renderer, ytm-compact-video-renderer, yt-lockup-view-model, ytm-video-card-renderer)),
+html.abt-no-playables:not([data-abt-playables-page]) ytm-rich-item-renderer:has(mini-game-card-view-model, ytm-mini-game-card-view-model, ytm-game-card-renderer, a[href^="/playables"], a[href*="/playables?"]),
+html.abt-no-playables:not([data-abt-playables-page]) [data-abt-playable] { display: none !important; }
+
+/* Wide screens (iPad, iPhone Duo): keep Community Posts well-proportioned without cropping images or leaving
+   most of the screen empty. Multi-post lists (Channel Posts tab) and consecutive Home/FYP post sections form
+   a 2/3/4-column grid matching YouTube's 16 px video grid; standalone feed posts center cleanly (wider for
+   multi-image carousels so 2+ slides sit side by side); images preserve their full uncropped aspect ratio;
+   single-post detail pages (/post/<id>, [data-abt-post-detail]) center both the post and its comments. */
+@media (min-width: 700px) {
+  /* Channel Posts tab & multi-post lists: responsive grid matching YouTube's 16 px rhythm. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-item-section-renderer > lazy-list:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-section-list-renderer lazy-list:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
+    gap: 16px !important;
+    padding: 12px 16px !important;
+    align-items: start !important;
+    box-sizing: border-box !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    lazy-list:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer) > :not(ytm-backstage-post-thread-renderer) {
+    grid-column: 1 / -1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    lazy-list:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer) > ytm-backstage-post-thread-renderer {
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2)) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Standalone feed posts (Home/FYP single ytm-rich-section-renderer or single-post item sections in Search /
+     channel Home): center cleanly instead of pinning a narrow card to the far left. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-item-section-renderer > lazy-list:not(:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer))
+    > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer) {
+    display: block !important;
+    max-width: 560px !important;
+    margin: 12px auto !important;
+    border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2)) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  /* Standalone multi-image carousel posts get a wider centered card so 2+ slides sit side by side. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer):has(ytm-post-multi-image-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer):has(ytm-post-multi-image-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-item-section-renderer > lazy-list:not(:has(> ytm-backstage-post-thread-renderer + ytm-backstage-post-thread-renderer))
+    > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer):has(ytm-post-multi-image-renderer) {
+    max-width: min(820px, calc(100% - 32px)) !important;
+  }
+
+  /* Home/FYP rich-grid when it contains direct Community Post sections: use CSS Grid so consecutive post runs
+     align pixel-for-pixel with YouTube's video grid (2 cols at 700-993 px, 3 cols via 6-track grid at 994-1319 px
+     so exact 2-post pairs span 3+3 cleanly, 4 cols at >=1320 px), and videos never bleed into a post row.
+     Non-post rich-grids (channel Videos/Shorts tabs, or Home with Hide Posts on) stay completely untouched. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 16px !important;
+    row-gap: 16px !important;
+    padding: 0 16px !important;
+    align-items: start !important;
+    box-sizing: border-box !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  /* Full-width non-post shelves (Shorts, Watch it again, banners) bleed back to full viewport width so their own
+     internal side padding doesn't double up with the grid's 16 px padding. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > ytm-rich-section-renderer:not(:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))) {
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    width: auto !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > ytm-rich-item-renderer {
+    grid-column: span 1 !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > :is(ytm-rich-item-renderer.is-in-first-col, ytm-rich-section-renderer + ytm-rich-item-renderer) {
+    grid-column: 1 / span 1 !important;
+  }
+
+  /* Consecutive Home/FYP post sections (2+ siblings holding direct posts): flow into grid columns aligned with
+     videos, always starting on column 1 so they never mix onto a partial video row. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: span 1 !important;
+    width: auto !important;
+    padding-top: 0 !important;
+    margin: 0 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: 1 / span 1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer) {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Posts rendered inside a ytm-rich-item-renderer (e.g. a rich shelf): fill YouTube's grid column cleanly. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-item-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer) {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2)) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Single-image attachments in feed/grid cards: keep YouTube's 1:1 placeholder until loaded so lazy images never
+     collapse, then switch to full-width uncropped framing (zero 280x220 chop, transparent backing). */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer)) {
+    max-width: 100% !important;
+    max-height: 460px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer)):has(img.ytCoreImageLoaded, img[src]:not(.ytCoreImageHost)) {
+    aspect-ratio: auto !important;
+    background: transparent !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer))
+    img:is(.ytCoreImageLoaded, [src]:not(.ytCoreImageHost)) {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 460px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+  }
+
+  /* Multi-image carousels: keep uniform 1:1 slide height so swiping stays steady and lazy slides don't collapse,
+     and use object-fit: contain so portrait text/meme slides are never sliced off. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-post-multi-image-renderer {
+    --post-multi-image-width: min(340px, calc(100% - 48px)) !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-post-multi-image-renderer .ytmBackstageImageRendererHost {
+    max-height: 400px !important;
+    border-radius: 10px !important;
+    background: var(--yt-spec-additive-background, rgba(128, 128, 128, 0.12)) !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-post-multi-image-renderer .ytmBackstageImageRendererHost img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Poll options: YouTube's min-width: 300px can overflow narrower grid columns. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]) .ytPollRendererHostPollChoice {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Single-post detail page (/post/<id>): center both the post and its comments in a readable column. */
+  html[data-abt-post-detail] ytm-item-section-renderer[section-identifier="backstage-item-section"],
+  html[data-abt-post-detail] ytm-item-section-renderer[section-identifier="comment-item-section"],
+  html[data-abt-post-detail] ytm-backstage-post-thread-renderer,
+  html[data-abt-post-detail] ytm-backstage-post-renderer,
+  html[data-abt-post-detail] ytm-post-renderer,
+  html[data-abt-post-detail] ytm-shared-post-renderer,
+  html[data-abt-post-detail] yt-shared-post-renderer {
+    display: block !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+  }
+  html[data-abt-post-detail]
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer)) {
+    max-width: 100% !important;
+    max-height: 560px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+  html[data-abt-post-detail]
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer)):has(img.ytCoreImageLoaded, img[src]:not(.ytCoreImageHost)) {
+    aspect-ratio: auto !important;
+    background: transparent !important;
+  }
+  html[data-abt-post-detail]
+    :is(.ytmBackstagePostRendererHostSingleImageAttachment, ytm-backstage-image-renderer:not(ytm-post-multi-image-renderer ytm-backstage-image-renderer))
+    img:is(.ytCoreImageLoaded, [src]:not(.ytCoreImageHost)) {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 560px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+  }
+  html[data-abt-post-detail] ytm-post-multi-image-renderer {
+    --post-multi-image-width: min(460px, calc(100% - 48px)) !important;
+  }
+  html[data-abt-post-detail] ytm-post-multi-image-renderer .ytmBackstageImageRendererHost {
+    max-height: 480px !important;
+    border-radius: 10px !important;
+    background: var(--yt-spec-additive-background, rgba(128, 128, 128, 0.12)) !important;
+  }
+  html[data-abt-post-detail] ytm-post-multi-image-renderer .ytmBackstageImageRendererHost img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+
+@media (min-width: 994px) {
+  /* 6-track CSS Grid at 994-1319 px: videos and 3+ consecutive posts span 2 tracks (3 cols = 382 px at 1210 px),
+     while exact 2-post pairs span 3 tracks (2 balanced 50%/50% cols = 581 px) without ever letting videos bleed
+     into post rows. */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > ytm-rich-item-renderer {
+    grid-column: span 2 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > :is(ytm-rich-item-renderer.is-in-first-col, ytm-rich-section-renderer + ytm-rich-item-renderer) {
+    grid-column: 1 / span 2 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: span 2 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: 1 / span 2 !important;
+  }
+  /* Exact 2-post pairs span 3+3 tracks (2 balanced columns). */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(:has(+ ytm-rich-section-renderer + ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))) {
+    grid-column: 1 / span 3 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(:has(+ ytm-rich-section-renderer + ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: span 3 !important;
+  }
+}
+
+@media (min-width: 1320px) {
+  /* 4-track CSS Grid on iPad Pro 13-inch landscape (matches YouTube's 4-col video grid; 2-post pairs span 2+2). */
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > ytm-rich-item-renderer {
+    grid-column: span 1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column)
+    > .rich-grid-renderer-contents:has(> ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    > :is(ytm-rich-item-renderer.is-in-first-col, ytm-rich-section-renderer + ytm-rich-item-renderer) {
+    grid-column: 1 / span 1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)),
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: span 1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: 1 / span 1 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(:has(+ ytm-rich-section-renderer + ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer))) {
+    grid-column: 1 / span 2 !important;
+  }
+  :is(html:not(.abt-no-posts), html[data-abt-posts-page]):not([data-abt-post-detail])
+    ytm-rich-grid-renderer:not(.is-shorts):not(.rich-grid-single-column) > .rich-grid-renderer-contents
+    > ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) + ytm-rich-section-renderer):has(+ ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)):not(:has(+ ytm-rich-section-renderer + ytm-rich-section-renderer > .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), + ytm-rich-section-renderer + ytm-rich-section-renderer > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)))
+    + ytm-rich-section-renderer:has(> .rich-section-content > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer), > :is(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer, ytm-post-renderer, ytm-shared-post-renderer, yt-shared-post-renderer)) {
+    grid-column: span 2 !important;
+  }
+}
+
+/* Shorts: the player's own black backing hid the Short's preview frame (on the carousel item behind it) until the
+   video drew its first frame, flashing black on every swipe. Without it the preview stays until the video paints. */
+shorts-video .player-api, shorts-video #player.player-api { background: transparent !important; }
+
+/* No text selection or selection callouts, as in the native app: a hold is for menus and 2×, and a stray selection
+   got in the way of both. Both properties inherit from `html, body`, avoiding a `body *` match on every DOM node.
+   Fields where you type keep it. */
+html, body { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
+input, textarea, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"] {
+  -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important;
+}
+
+/* YouTube's toasts: light, at the bottom under the app's bars, a white flash. The app shows their text in its own
+   toast instead (item-menus.js). Hidden, not removed, so YouTube still opens and closes them on time. */
+snackbar-container { visibility: hidden !important; pointer-events: none !important; }
+
+/* Keep YouTube's native bottom sheets and dialogs (e.g. History controls: Clear/Pause watch history) clear of our
+   native bottom tab bar and mini player. */
+bottom-sheet-container .ytSpecBottomSheetLayoutContainer,
+ytm-bottom-sheet-renderer .bottom-sheet-content {
+  bottom: var(--abt-bottom-overlay, var(--abt-bottom-bars, 0px)) !important;
+  margin-bottom: 12px !important;
+}
+
+/* "Translate to …" under a comment (comment-translate.js), in the style of YouTube's own small links. */
+.abt-translate {
+  display: inline-block;
+  margin: 6px 0 2px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--yt-spec-text-secondary, #aaa);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pause offscreen continuation and loading spinners by default so CoreAnimation (`backboardd`) never composites
+   at 60-120 Hz for spinners sitting below the fold. `youtube-playback.js` / `youtube-player.js` add
+   `.abt-spinner-visible` via IntersectionObserver only while intersecting the viewport and `!document.hidden`. */
+.spinner:not(.abt-spinner-visible),
+.spinner:not(.abt-spinner-visible)::before,
+.spinner:not(.abt-spinner-visible)::after,
+ytm-spinner:not(.abt-spinner-visible),
+yt-spinner:not(.abt-spinner-visible),
+tp-yt-paper-spinner-lite:not(.abt-spinner-visible),
+.ytp-spinner:not(.abt-spinner-visible),
+.ytp-spinner:not(.abt-spinner-visible) .ytp-spinner-rotator,
+.ytp-spinner:not(.abt-spinner-visible) .ytp-spinner-circle,
+.ytp-spinner-rotator:not(.abt-spinner-visible) {
+  animation-name: none !important;
+  animation-play-state: paused !important;
+}
